@@ -1,0 +1,54 @@
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.err {
+  display: none;
+  color: red;
+}
+
+#other,
+#email-format {
+  display: none;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+}
+
+/* Contact-info */
+#contact-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Meeting question */
+#question {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Message */
+#message-section {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Email Format */
+#email-format {
+  border: none;
+  padding: 0;
+  margin-top: 0.5rem;
+}
+
+#email-format legend {
+  float: left;
+  margin-right: 0.5rem;
+}

@@ -1,0 +1,61 @@
+/* Color Vairables */
+:root {
+  --primary: #a23bec;
+  --secondary: white;
+}
+/* General Changes */
+body {
+  background-color: var(--primary);
+  font-family: Calibri;
+  font-size: 1rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Nav */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding-bottom: 0.5rem;
+}
+
+nav .button {
+  color: var(--primary);
+  background-color: var(--secondary);
+}
+
+/* Main */
+#main {
+  background-color: var(--secondary);
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 1.5rem 1rem;
+  border-radius: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 1);
+}
+
+/* Buttons */
+.button {
+  background-color: var(--primary);
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  border-radius: 5px;
+  border: none;
+  padding: 0 1.2rem;
+  height: 2rem;
+  font-weight: bold;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Footer */
+footer {
+  padding: 1rem;
+}

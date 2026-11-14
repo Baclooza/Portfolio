@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('partials/head', {title: 'Admin'}) %>
+  <link rel="stylesheet" href="styles/admin.css">
+  <!-- Add data table resources -->
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <script src="https://cdn.datatables.net/3.1.4/js/dataTables.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.datatables.net/3.1.4/css/dataTables.dataTables.min.css">
+</head>
+
+<body>
+  <%- include('partials/nav.ejs') %>
+
+  <div id="main">
+    <h1>Contacts</h1>
+    <table id="contact-table" class="display">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mail Preference</th>
+          <th>Job Title</th>
+          <th>Company</th>
+          <th>LinkedIn URL</th>
+          <th>How We Met</th>
+          <th>Message</th>
+          <th>Date and Time</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% contacts.forEach(contact => { %>
+        <tr>
+          <td><%= contact.fname %> <%= contact.lname %></td>
+          <td><%= contact.email || 'N/A' %></td>
+          <td><%= contact['mailing-list'] === 'on' ? contact['email-format'] : 'Not Subscribed' %></td>
+          <td><%= contact['job-title'] || 'N/A' %></td>
+          <td><%= contact.company || 'N/A' %></td>
+          <td><%= contact['linkedin-url'] || 'N/A' %></td>
+          <td>
+            <% if (contact['meet-question'] === 'other') { %>
+            <%= contact.other || 'Not specified' %>
+            <% } else { %>
+            <%= contact['meet-question'] %>
+            <% } %>
+          </td>
+          <td><%= contact.message || 'None' %></td>
+          <td><%= contact.timestamp.toLocaleString() %></td>
+
+        </tr>
+        <% }); %>
+      </tbody>
+
+    </table>
+  </div>
+  <script>
+    new DataTable('#contact-table');
+  </script>
+</body>
+
+</html>
