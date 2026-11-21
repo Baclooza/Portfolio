@@ -35,15 +35,15 @@
         <tr>
           <td><%= contact.fname %> <%= contact.lname %></td>
           <td><%= contact.email || 'N/A' %></td>
-          <td><%= contact['mailing-list'] === 'on' ? contact['email-format'] : 'Not Subscribed' %></td>
-          <td><%= contact['job-title'] || 'N/A' %></td>
+          <td><%= contact['mailing_list'] ? contact['email_format'] : 'Not Subscribed' %></td>
+          <td><%= contact['job_title'] || 'N/A' %></td>
           <td><%= contact.company || 'N/A' %></td>
-          <td><%= contact['linkedin-url'] || 'N/A' %></td>
+          <td><%= contact['linkedin_url'] || 'N/A' %></td>
           <td>
-            <% if (contact['meet-question'] === 'other') { %>
+            <% if (contact.meet === 'other') { %>
             <%= contact.other || 'Not specified' %>
             <% } else { %>
-            <%= contact['meet-question'] %>
+            <%= contact.meet %>
             <% } %>
           </td>
           <td><%= contact.message || 'None' %></td>
