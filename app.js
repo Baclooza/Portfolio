@@ -8,6 +8,12 @@ import mysql2 from "mysql2";
 import dotenv from "dotenv";
 dotenv.config();
 
+// Import express-session
+import session from "express-session";
+
+// Import server-side validation
+import { validateForm } from "./validation.js";
+
 // Create a connection pool
 const pool = mysql2
   .createPool({
@@ -21,6 +27,25 @@ const pool = mysql2
 
 // Create an instance of an express application
 const app = express();
+
+// Express session middleware
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { maxAge: 1000 * 60 * 60 },
+  }),
+);
+
+// Require login function
+function requireLogin(req, res, next) {
+  if (req.session.loggedIn) {
+    next();
+  } else {
+    res.redirect("/login");
+  }
+}
 
 // Define a port number
 const PORT = 3002;
@@ -39,6 +64,43 @@ app.get("/", (req, res) => {
   res.render("home");
 });
 
+// Define a login route
+app.get("/login", (req, res) => {
+  res.render("login", { error: null });
+});
+
+// Process the login form
+app.post("/login", (req, res) => {
+  const username = req.body.username;
+  const password = req.body.password;
+
+  // Compare them to the username and password stored in .env
+  if (
+    username === process.env.ADMIN_USER &&
+    password === process.env.ADMIN_PASSWORD
+  ) {
+    // Remember that this user is logged in
+    req.session.loggedIn = true;
+
+    // Send them to the admin page
+    res.redirect("/admin");
+  } else {
+    // Wrong username or password
+    res.render("login", { error: "Invalid username or password" });
+  }
+});
+
+// Define a logout route
+app.get("/logout", (req, res) => {
+  req.session.destroy(() => {
+    res.redirect("/");
+  });
+});
+
+app.get("/portfolio", (req, res) => {
+  res.render("portfolio");
+});
+
 // Define Contact route
 app.get("/contact", (req, res) => {
   res.render("contact");
@@ -46,43 +108,56 @@ app.get("/contact", (req, res) => {
 
 // Define a conformation route
 app.post("/confirm", async (req, res) => {
-  const contact = req.body;
-  contact.timestamp = new Date();
+  try {
+    const contact = req.body;
+    contact.timestamp = new Date();
 
-  console.log(contact);
+    console.log(contact);
 
-  // Define a SQL query to INSERT a new contact
-  const sql = `INSERT INTO contacts
+    // Validate the data on the server
+    const valid = validateForm(contact);
+    if (!valid.isValid) {
+      console.log(valid);
+      res.render("contact", { errors: valid.errors, contact });
+      return;
+    }
+
+    // Define a SQL query to INSERT a new contact
+    const sql = `INSERT INTO contacts
   (fname, lname, email, email_format, mailing_list, job_title, company, linkedin_url, meet, other, message)
   VALUES (?,?,?,?,?,?,?,?,?,?,?)`;
 
-  // Create an array of parameters from contact data
-  const params = [
-    contact.fname,
-    contact.lname,
-    contact.email,
-    contact["email-format"],
-    contact["mailing-list"] === "on" ? 1 : 0,
-    contact["job-title"],
-    contact.company,
-    contact["linkedin-url"],
-    contact["meet-question"],
-    contact.other,
-    contact.message,
-  ];
+    // Create an array of parameters from contact data
+    const params = [
+      contact.fname,
+      contact.lname,
+      contact.email,
+      contact["email-format"],
+      contact["mailing-list"] === "on" ? 1 : 0,
+      contact["job-title"],
+      contact.company,
+      contact["linkedin-url"],
+      contact["meet-question"],
+      contact.other,
+      contact.message,
+    ];
 
-  // Execute the query
-  const [result] = await pool.execute(sql, params);
+    // Execute the query
+    const [result] = await pool.execute(sql, params);
 
-  // Get the id from the newly constructed rows
-  contact.id = result.insertId;
-  console.log("A new row was inserted with ID: " + contact.id);
+    // Get the id from the newly constructed rows
+    contact.id = result.insertId;
+    console.log("A new row was inserted with ID: " + contact.id);
 
-  res.render("confirm", { contact });
+    res.render("confirm", { contact });
+  } catch (err) {
+    console.error("An error occured");
+    res.status(500).send("Error: " + err.message);
+  }
 });
 
 // Define an admin route
-app.get("/admin", async (req, res) => {
+app.get("/admin", requireLogin, async (req, res) => {
   try {
     const [contacts] = await pool.query(
       `SELECT * FROM contacts ORDER BY timestamp DESC`,

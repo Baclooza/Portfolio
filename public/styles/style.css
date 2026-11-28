@@ -3,6 +3,13 @@
   --primary: #a23bec;
   --secondary: white;
 }
+
+/* Errors */
+.err {
+  display: none;
+  color: red;
+}
+
 /* General Changes */
 body {
   background-color: var(--primary);
@@ -29,7 +36,7 @@ nav .button {
 }
 
 /* Main */
-#main {
+main {
   background-color: var(--secondary);
   width: 90%;
   max-width: 900px;

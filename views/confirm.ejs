@@ -8,7 +8,7 @@
 
 <body>
   <%- include('partials/nav.ejs') %>
-  <div id="main">
+  <main>
     <h1>Thanks for reaching out <%= contact.fname %>!</h1>
     <div>
       <p><b>Email: </b><%= contact.email || 'N/A' %></p>
@@ -25,7 +25,7 @@
       <p><b>Message: </b><%= contact.message || 'Not Provided' %></p>
       <p><b>Date And Time: </b><%= contact.timestamp.toLocaleString() %></p>
     </div>
-  </div>
+  </main>
 </body>
 
 </html>

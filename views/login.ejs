@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('partials/head', {title: 'Admin Login'}) %>
+  <link rel="stylesheet" href="styles/login.css">
+</head>
+
+<body>
+  <%- include('partials/nav.ejs') %>
+  <main>
+    <h1>Admin Login</h1>
+
+    <% if (error) { %>
+    <p class="login-error"><%= error %></p>
+    <% } %>
+
+    <form action="/login" method="post">
+      <div id="login-form">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+      </div>
+
+      <button type="submit" class="button">Log In</button>
+    </form>
+  </main>
+</body>
+
+</html>

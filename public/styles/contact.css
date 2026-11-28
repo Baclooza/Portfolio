@@ -5,11 +5,6 @@
   box-sizing: border-box;
 }
 
-.err {
-  display: none;
-  color: red;
-}
-
 #other,
 #email-format {
   display: none;
