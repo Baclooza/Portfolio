@@ -13,6 +13,7 @@
 /* Title */
 h1 {
   text-align: center;
+  font-variant: small-caps;
 }
 
 /* Contact-info */
@@ -46,4 +47,8 @@ h1 {
 #email-format legend {
   float: left;
   margin-right: 0.5rem;
+}
+
+label {
+  font-weight: bold;
 }

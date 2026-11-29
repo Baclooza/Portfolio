@@ -1,0 +1,40 @@
+h1,
+h2 {
+  text-align: center;
+  margin: 0;
+  font-variant: small-caps;
+}
+
+p {
+  margin: 0;
+}
+
+#projects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.project {
+  width: 45%;
+}
+
+.project img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.links {
+  display: flex;
+  justify-self: center;
+  gap: 1rem;
+}
+
+/* Media Query */
+@media (max-width: 600px) {
+  .project {
+    width: 100%;
+  }
+}

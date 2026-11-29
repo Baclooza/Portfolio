@@ -10,6 +10,12 @@
   color: red;
 }
 
+.server-err {
+  color: red;
+  text-align: center;
+  margin: 0;
+}
+
 /* General Changes */
 body {
   background-color: var(--primary);
@@ -26,6 +32,7 @@ body {
 nav {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 16px;
   padding-bottom: 0.5rem;
 }
@@ -60,9 +67,4 @@ main {
   font-weight: bold;
   font-family: inherit;
   font-size: inherit;
-}
-
-/* Footer */
-footer {
-  padding: 1rem;
 }

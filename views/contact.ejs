@@ -8,14 +8,14 @@
 </head>
 
 <body>
-  <%- include('partials/nav.ejs') %>
+  <%- include('partials/nav') %>
   <main>
     <h1>Contact Form</h1>
 
     <!-- Display server-side error messages safely -->
     <% if (typeof errors !== "undefined" && errors.length > 0) { %>
     <% errors.forEach(error => { %>
-    <p class="err"><%= error %></p>
+    <p class="server-err"><%= error %></p>
     <% }) %>
     <% } %>
 
