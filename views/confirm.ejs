@@ -13,6 +13,7 @@
     <div>
       <p><b>Email: </b><%= contact.email || 'N/A' %></p>
       <p><b>Email Preference: </b><%= contact['mailing-list'] === 'on' ? contact['email-format'] : 'Not Subscribed' %></p>
+      <p><b>LinkedIn URL: </b><%= contact['linkedin-url'] || 'N/A' %></p>
       <p><b>Job Title: </b><%= contact['job-title'] || 'N/A' %></p>
       <p><b>Company: </b><%= contact.company || 'N/A' %></p>
       <p><b>How Did We Meet: </b>
